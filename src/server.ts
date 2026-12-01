@@ -11,7 +11,7 @@ const server = app.listen(env.PORT, (error) => {
 })
 
 const shutdown = () => {
-    console.log('Server closed gracefully');
+    console.log('Server closed gracefully')
 
     server.close(() => {
         process.exit(0)
