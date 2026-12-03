@@ -11,7 +11,6 @@ const checkOverload = () => {
     setInterval(() => {
         const numConnection = countConnect()
         const numCores = os.cpus().length
-        const memoryUsage = process.memoryUsage().rss
 
         // Example maximum number of connections based on CPU cores
         const maxConnections = numCores * 5
