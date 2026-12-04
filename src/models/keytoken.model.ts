@@ -16,10 +16,10 @@ const keyTokenSchema = new Schema(
             required: true,
         },
         refreshToken: {
-            type: Array,
-            default: [],
+            type: String,
+            required: true,
         },
-        refreshTokenUsed: {
+        refreshTokensUsed: {
             type: Array,
             default: [],
         },
