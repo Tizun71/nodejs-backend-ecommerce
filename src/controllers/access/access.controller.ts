@@ -23,6 +23,15 @@ class AccessController {
         }).send(res)
     }
 
+    signOut: RequestHandler = async (req, res) => {
+        new OK({
+            metadata: await AccessService.signout(req.body),
+            options: {
+                version: 'v1',
+            },
+        }).send(res)
+    }
+
     handleRefreshToken: RequestHandler = async (req, res) => {
         const { keyStore, user, refreshToken } = req
         if (!keyStore || !user || !refreshToken) throw new AuthFailureError('Invalid Request')

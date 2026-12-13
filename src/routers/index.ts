@@ -1,5 +1,6 @@
 import { apiKey, permission } from '#middlewares/checkAuth'
 import accessRouter from '#routers/access/access.router'
+import productRouter from '#routers/product/product.router'
 import express, { type Router } from 'express'
 
 const router: Router = express.Router()
@@ -11,5 +12,6 @@ router.use(apiKey)
 router.use(permission('READ'))
 
 router.use('/v1/api/access', accessRouter)
+router.use('/v1/api/product', productRouter)
 
 export default router

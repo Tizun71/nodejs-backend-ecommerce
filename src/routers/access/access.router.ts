@@ -12,6 +12,6 @@ router.post('/shop/signin', validateBody(loginSchema), AccessController.signIn)
 router.use(authentication)
 
 router.post('/shop/handleRefreshToken', AccessController.handleRefreshToken)
-router.post('/shop/signout')
+router.post('/shop/signout', AccessController.signOut)
 
 export default router
