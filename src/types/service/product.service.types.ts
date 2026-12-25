@@ -11,4 +11,21 @@ interface CreateProductPayload {
     product_attributes: Record<string, unknown>
 }
 
-export type { CreateProductPayload }
+interface PublishProductPayload {
+    product_shop: string
+    product_id: string
+}
+
+interface FindAllDraftsForShopParams {
+    product_shop: string
+    limit?: number
+    skip?: number
+}
+
+interface SearchProductsParams {
+    keySearch: string
+    limit?: number
+    skip?: number
+}
+
+export type { CreateProductPayload, PublishProductPayload, FindAllDraftsForShopParams, SearchProductsParams }

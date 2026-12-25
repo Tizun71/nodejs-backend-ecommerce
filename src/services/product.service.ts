@@ -1,6 +1,18 @@
-import { BadRequestError } from '#core/error.response'
+import { BadRequestError, NotFoundError } from '#core/error.response'
 import { ClothingModel, ProductModel, type Product as ProductType } from '#models/product.model'
-import type { CreateProductPayload } from '#types/service/product.service.types'
+import {
+    findAllDraftForShop,
+    findAllPublishForShop,
+    publishProductByShop,
+    searchProductByUser,
+    unpublishProductByShop,
+} from '#models/repositories/product.repo'
+import type {
+    CreateProductPayload,
+    FindAllDraftsForShopParams,
+    PublishProductPayload,
+    SearchProductsParams,
+} from '#types/service/product.service.types'
 import type { Types } from 'mongoose'
 
 class ProductFactory {
@@ -17,6 +29,46 @@ class ProductFactory {
         }
         return new ProductClass(payload).createProduct()
     }
+
+    static async publishProductByShop({ product_shop, product_id }: PublishProductPayload) {
+        const product = await publishProductByShop({ product_shop, product_id })
+        if (!product) {
+            throw new NotFoundError('Product not found')
+        }
+        return product
+    }
+
+    static async unpublishProductByShop({ product_shop, product_id }: PublishProductPayload) {
+        const product = await unpublishProductByShop({ product_shop, product_id })
+        if (!product) {
+            throw new NotFoundError('Product not found')
+        }
+        return product
+    }
+
+    static async findAllDraftsForShop({
+        product_shop,
+        limit = 50,
+        skip = 0,
+    }: FindAllDraftsForShopParams) {
+        const query = { product_shop, isDraft: true }
+
+        return await findAllDraftForShop({ query, limit, skip })
+    }
+
+    static async findAllPublishForShop({
+        product_shop,
+        limit = 50,
+        skip = 0,
+    }: FindAllDraftsForShopParams) {
+        const query = { product_shop, isPublished: true }
+
+        return await findAllPublishForShop({ query, limit, skip })
+    }
+
+    static async searchProducts({ keySearch, limit = 50, skip = 0 }: SearchProductsParams) {
+        return await searchProductByUser({ keySearch, limit, skip })
+    }
 }
 
 class Product {
@@ -29,7 +81,16 @@ class Product {
     product_shop: ProductType['product_shop']
     product_attributes: ProductType['product_attributes']
 
-    constructor({ product_name, product_thumb, product_description, product_price, product_quantity, product_type, product_shop, product_attributes }: CreateProductPayload) {
+    constructor({
+        product_name,
+        product_thumb,
+        product_description,
+        product_price,
+        product_quantity,
+        product_type,
+        product_shop,
+        product_attributes,
+    }: CreateProductPayload) {
         this.product_name = product_name
         this.product_thumb = product_thumb
         this.product_description = product_description ?? null

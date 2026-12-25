@@ -1,5 +1,6 @@
 import type { HydratedDocument } from 'mongoose'
 import { model, Schema, type InferSchemaType } from 'mongoose'
+import slugify from 'slugify'
 
 const DOCUMENT_NAME = 'Product'
 const COLLECTION_NAME = 'Products'
@@ -32,6 +33,14 @@ const productSchema = new Schema(
         timestamps: true,
     }
 )
+
+// create index for search
+productSchema.index({ product_name: 'text', product_description: 'text'})
+
+// Document middleware: runs before .save() and .create()
+productSchema.pre('save', function () {
+    this.product_slug = slugify(this.product_name, { lower: true })
+})
 
 const clothingSchema = new Schema(
     {
