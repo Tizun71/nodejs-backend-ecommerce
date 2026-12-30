@@ -1,4 +1,5 @@
 import type { Product } from '#models/product.model'
+import type { QueryFilter } from 'mongoose'
 
 interface CreateProductPayload {
     product_name: string
@@ -28,4 +29,22 @@ interface SearchProductsParams {
     skip?: number
 }
 
-export type { CreateProductPayload, PublishProductPayload, FindAllDraftsForShopParams, SearchProductsParams }
+interface FindAllProductParams {
+    limit?: number
+    sort?: string
+    page?: number
+    filter?: QueryFilter<Product>
+}
+
+interface FindProductParams {
+    product_id: string
+}
+
+export type {
+    CreateProductPayload,
+    PublishProductPayload,
+    FindAllDraftsForShopParams,
+    SearchProductsParams,
+    FindAllProductParams,
+    FindProductParams,
+}

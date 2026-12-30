@@ -2,7 +2,9 @@ import { BadRequestError, NotFoundError } from '#core/error.response'
 import { ClothingModel, ProductModel, type Product as ProductType } from '#models/product.model'
 import {
     findAllDraftForShop,
+    findAllProducts,
     findAllPublishForShop,
+    findProduct,
     publishProductByShop,
     searchProductByUser,
     unpublishProductByShop,
@@ -10,6 +12,8 @@ import {
 import type {
     CreateProductPayload,
     FindAllDraftsForShopParams,
+    FindAllProductParams,
+    FindProductParams,
     PublishProductPayload,
     SearchProductsParams,
 } from '#types/service/product.service.types'
@@ -23,6 +27,14 @@ class ProductFactory {
     }
 
     static async createProduct(type: string, payload: CreateProductPayload) {
+        const ProductClass = ProductFactory.productRegistry[type]
+        if (!ProductClass) {
+            throw new BadRequestError(`Invalid Product Types ${type}`)
+        }
+        return new ProductClass(payload).createProduct()
+    }
+
+    static async updateProduct(type: string, payload: CreateProductPayload) {
         const ProductClass = ProductFactory.productRegistry[type]
         if (!ProductClass) {
             throw new BadRequestError(`Invalid Product Types ${type}`)
@@ -68,6 +80,24 @@ class ProductFactory {
 
     static async searchProducts({ keySearch, limit = 50, skip = 0 }: SearchProductsParams) {
         return await searchProductByUser({ keySearch, limit, skip })
+    }
+
+    static async findAllProducts({
+        limit = 50,
+        sort = 'ctime',
+        page = 1,
+        filter = { isPublished: true },
+    }: FindAllProductParams) {
+        return await findAllProducts({
+            limit,
+            sort,
+            page,
+            filter,
+            select: ['product_name', 'product_price', 'product_thumb'],
+        })
+    }
+    static async findProduct({ product_id }: FindProductParams) {
+        return await findProduct({ product_id, unSelect: ['__v'] })
     }
 }
 

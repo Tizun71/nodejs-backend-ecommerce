@@ -5,7 +5,7 @@ import express, { type Router } from 'express'
 const router: Router = express.Router()
 
 router.get('/search/:keySearch', ProductController.getListSearchProduct)
-
+router.get('', ProductController.findAllProduct)
 router.use(authentication)
 
 router.post('', ProductController.createProduct)

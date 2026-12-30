@@ -36,7 +36,6 @@ class ProductController {
         }).send(res)
     }
 
-    // QUERY //
     /**
      * @desc Get all Drafts for shop
      * @param {Number} limit
@@ -67,7 +66,22 @@ class ProductController {
             metadata: await ProductFactory.searchProducts({ keySearch: req.params.keySearch }),
         }).send(res)
     }
-    // END QUERY //
+
+    findAllProduct: RequestHandler = async (req, res) => {
+        new OK({
+            message: 'Get List findAllProducts success',
+            metadata: await ProductFactory.findAllProducts(req.query),
+        }).send(res)
+    }
+
+    findProduct: RequestHandler<{ product_id: string }> = async (req, res) => {
+        new OK({
+            message: 'Get findProduct success',
+            metadata: await ProductFactory.findProduct({
+                product_id: req.params.product_id,
+            }),
+        }).send(res)
+    }
 }
 
 export default new ProductController()
